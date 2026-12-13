@@ -1,9 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 # Include from device/motorola/scout/device.mk after DEVICE_PATH is defined.
 
-# setup-makefiles.py normally emits these package selections as well.
+# Camera checks for the enabled Color Tone companion before offering Signature.
+# Keep photo library and notification access under normal runtime consent.
 PRODUCT_PACKAGES += \
     MotCamera5 \
+    MotColorTone \
     MotoSignatureApp \
     com.motorola.motosignature \
     libenginepostproc.moto \
@@ -26,6 +28,3 @@ PRODUCT_VENDOR_PROPERTIES += \
     vendor.camera.aux.packagelist2=com.motorola.ccc,com.android.settings,com.motorola.motointelligence
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
     ro.camera.cfa.packagelist=com.motorola.camera3,com.motorola.camera5,com.motorola.coresettingsext,com.motorola.actions
-
-# Optional experiment after the Camera-only image passes validation.
-# PRODUCT_PACKAGES += MotColorTone
