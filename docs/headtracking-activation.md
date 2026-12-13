@@ -4,6 +4,22 @@
 
 This note covers how head tracking gets switched on and kept running with Moto Buds+ on Scout, and every quirk seen so far. It complements [headtracking.md](headtracking.md), which records the original discovery investigation and the Bluetooth patches. Everything here was observed live on 2026-12-02. The phone was running the LineageOS 24.0 user build with the `scout_live_audio` KernelSU module for rendering. The buds used LHDCv5 at 48 kHz/24-bit.
 
+## December 13 follow-up on the signed December 6 build
+
+Check the current A2DP device before changing anything. The companion can synchronize the earbuds without a manual RFCOMM write. On this build the initial HID policy was unknown and Dolby was off on Dynamic. Allowing HID Host and connecting it registered the type-37 sensor. Adding the Android compatible device by itself lasted about 1.5 seconds before Dolby removed it again.
+
+1. Confirm the active route is the intended paired Moto Buds+. Connect HID Host for that device if missing. The private HidHelper connect action sets policy 100. Check for state 2 and a dynamic sensor.
+2. Enable Dolby and select Spatial Audio (profile 4) for this output. Enable the per-device Head tracking preference. Keep the companion running. It reconciled state 0 to state 2 itself. No case cycle, Bluetooth toggle, codec change or module was needed here.
+3. Check both the saved preference and live data. During stereo playback, AudioFlinger DAP rotation_0x203 advanced from 1021 to 1095 with last_error=0. A later reconnect assigned a new handle and multichannel playback showed Actual RELATIVE_WORLD. Never pin a handle.
+4. Check again after changing Dolby profiles. A connected sensor can remain available with the preference off. Respect intentional user changes and avoid a watchdog that forces tracking on.
+
+```sh
+adb -d shell 'dumpsys audio | grep -E "mDesiredHeadTrackingMode|headtracker available|HTenabled:" | head -12'
+adb -d shell 'dumpsys sensorservice | grep -A2 "^moto buds+: last"'
+adb -d shell 'dumpsys media.audio_policy | grep -E "Desired:|Num Active Tracks|HeadSensorHandle"'
+adb -d shell 'dumpsys media.audio_flinger | grep "DAP head tracking:"'
+```
+
 ## Status
 
 Head tracking works from start to finish.
