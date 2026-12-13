@@ -5,6 +5,6 @@ set_prop(mtk_hal_power, vendor_mtk_boostfwk_checkpoint_prop)
 vendor_internal_prop(vendor_scout_boostfwk_tuning_prop)
 set_prop(mtk_hal_power, vendor_scout_boostfwk_tuning_prop)
 
-# PowerHAL enumerates display resources, CRTCs, encoders and planes on card0.
-# DRM_IOCTL_MODE_GETRESOURCES, GETCRTC, GETENCODER, GETPLANERESOURCES.
-allowxperm mtk_hal_power dri_device:chr_file ioctl { 0x64a0 0x64a1 0x64a6 0x64b5 };
+# PowerHAL reads connector modes to determine the panel's refresh rates.
+# DRM_IOCTL_MODE_GETRESOURCES, GETCRTC, GETENCODER, GETCONNECTOR, GETPLANERESOURCES.
+allowxperm mtk_hal_power dri_device:chr_file ioctl { 0x64a0 0x64a1 0x64a6 0x64a7 0x64b5 };
