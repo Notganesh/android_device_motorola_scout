@@ -18,7 +18,7 @@ TARGET_BOOTLOADER_BOARD_NAME := scout
 TARGET_NO_BOOTLOADER := true
 TARGET_BOARD_PLATFORM := mt6878
 
-# Kernel (GKI 6.1, prebuilt from stock A171VCH.41-15 boot.img)
+# Kernel (GKI 6.1, paired boot and system_dlkm prebuilts)
 # Load addresses taken from stock vendor_boot.img (base + offset):
 #   kernel 0x40000000, ramdisk 0x66f00000, tags/dtb 0x47c80000
 BOARD_BOOT_HEADER_VERSION := 4
@@ -48,7 +48,7 @@ else
 SCOUT_KERNEL_PATH := $(DEVICE_PATH)/prebuilts
 endif
 
-# Stock GKI boot.img: same kernel as prebuilts/kernel, keeps the Google GKI certificate
+# Certified GKI boot.img: same kernel as prebuilts/kernel, keeps the Google GKI certificate
 BOARD_PREBUILT_BOOTIMAGE := $(SCOUT_KERNEL_PATH)/boot.img
 BOARD_RAMDISK_USE_LZ4 := true
 
@@ -77,7 +77,7 @@ endif
 BOARD_RECOVERY_KERNEL_MODULES_LOAD_scout-touch := $(scout_touch_load)
 BOARD_RECOVERY_KERNEL_MODULES_scout-touch := $(addprefix $(SCOUT_KERNEL_PATH)/modules/vendor_dlkm/,$(scout_touch_load))
 
-# Second-stage modules: ship stock vendor_dlkm / system_dlkm images unchanged
+# Second-stage modules: use the paired GKI modules and select the WLAN variant
 SCOUT_SCOUTDROP ?= true
 ifeq ($(SCOUT_SCOUTDROP),true)
 BOARD_PREBUILT_VENDOR_DLKMIMAGE := vendor/motorola/scout/scoutdrop/vendor_dlkm.img

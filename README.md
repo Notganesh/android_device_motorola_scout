@@ -1,7 +1,7 @@
 # Device tree for Motorola Edge 60 Fusion (`scout`)
 
 LineageOS 24.0 device tree for the Motorola Edge 60 Fusion (MediaTek Dimensity 7400, `mt6878`).
-It is modelled on the official LineageOS Motorola MediaTek trees (`lyriq`): prebuilt stock GKI
+It is modelled on the official LineageOS Motorola MediaTek trees (`lyriq`): prebuilt r33 GKI
 kernel, stock vendor blobs, and HALs built from `hardware/mediatek` / `hardware/motorola`.
 
 ## Device facts (from stock A171VCH.41-15, `XT2503-2`, RETIN)
@@ -33,7 +33,9 @@ kernel, stock vendor blobs, and HALs built from `hardware/mediatek` / `hardware/
 
 ## Getting the prebuilts and blobs
 
-Both come from the stock fastboot package (`XT2503-2_SCOUT_RETIN_17_A171VCH.41-15_..._CFC.xml.zip`).
+For the release build use the pinned kernel and vendor repositories from the [bring-up hub](https://github.com/motorola-scout/android_scout_lineage_bringup). ScoutDrop is enabled by default. The stock fallback lacks the r33 kernel, CMDQ update and ScoutDrop artifacts.
+
+The original inputs come from the stock fastboot package (`XT2503-2_SCOUT_RETIN_17_A171VCH.41-15_..._CFC.xml.zip`).
 
 ```bash
 # Kernel, DTB, DTBO, modules, dlkm images -> prebuilts/
