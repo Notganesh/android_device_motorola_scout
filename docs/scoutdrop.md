@@ -11,9 +11,10 @@ is restored. There is no property-triggered or init-time module swap.
 
 ## System extension integration
 
-Set `SCOUT_SCOUTDROP=true` before board and product evaluation. The default is
-false. The enabled build uses the private patched vendor_dlkm image, adds the
-private system_ext SELinux policy and installs the app and service. The init
+ScoutDrop is enabled by default. Set `SCOUT_SCOUTDROP=false` before board and
+product evaluation to build without it. The enabled build uses the private
+patched vendor_dlkm image, adds the private system_ext SELinux policy and
+installs the app and service. The init
 service is always running but idle until requested; it uses
 `/dev/socket/scoutdrop` (0660, wifi:vendor_scoutdrop, AID 5002). Its defaults
 are `/system_ext/etc/scoutdrop/radio.toml`, with a user override and private

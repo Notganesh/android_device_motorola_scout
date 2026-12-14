@@ -78,7 +78,7 @@ BOARD_RECOVERY_KERNEL_MODULES_LOAD_scout-touch := $(scout_touch_load)
 BOARD_RECOVERY_KERNEL_MODULES_scout-touch := $(addprefix $(SCOUT_KERNEL_PATH)/modules/vendor_dlkm/,$(scout_touch_load))
 
 # Second-stage modules: ship stock vendor_dlkm / system_dlkm images unchanged
-SCOUT_SCOUTDROP ?= false
+SCOUT_SCOUTDROP ?= true
 ifeq ($(SCOUT_SCOUTDROP),true)
 BOARD_PREBUILT_VENDOR_DLKMIMAGE := vendor/motorola/scout/scoutdrop/vendor_dlkm.img
 else
