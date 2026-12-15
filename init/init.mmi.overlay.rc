@@ -308,6 +308,8 @@ on charger && property:ro.build.type=userdebug
     setprop persist.vendor.pstore.model 1
 
 on moto-post-fs-data-fs-tune
+    # Virtual A/B changes dm indices. Follow Android's mounted devices.
+    write /sys/block/${dev.mnt.dev.system_dlkm}/queue/read_ahead_kb 2048
     write /sys/block/${dev.mnt.dev.root}/queue/read_ahead_kb 2048
     write /sys/block/${dev.mnt.dev.system_ext}/queue/read_ahead_kb 2048
     write /sys/block/${dev.mnt.dev.product}/queue/read_ahead_kb 2048
@@ -316,12 +318,7 @@ on moto-post-fs-data-fs-tune
     write /sys/block/${dev.mnt.dev.data}/queue/read_ahead_kb 2048
 
 on moto-boot-completed-fs-tune
-    write /sys/block/dm-0/queue/read_ahead_kb 512
-    write /sys/block/dm-1/queue/read_ahead_kb 512
-    write /sys/block/dm-2/queue/read_ahead_kb 512
-    write /sys/block/dm-3/queue/read_ahead_kb 512
-    write /sys/block/dm-4/queue/read_ahead_kb 512
-    write /sys/block/dm-5/queue/read_ahead_kb 512
+    write /sys/block/${dev.mnt.dev.system_dlkm}/queue/read_ahead_kb 512
     write /sys/block/${dev.mnt.dev.root}/queue/read_ahead_kb 512
     write /sys/block/${dev.mnt.dev.system_ext}/queue/read_ahead_kb 512
     write /sys/block/${dev.mnt.dev.product}/queue/read_ahead_kb 512

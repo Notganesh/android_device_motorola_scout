@@ -4,6 +4,9 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+from hashlib import sha256
+from pathlib import Path
+
 from extract_utils.fixups_blob import (
     blob_fixup,
     blob_fixups_user_type,
@@ -27,6 +30,32 @@ namespace_imports = [
 
 def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
     return f'{lib}_{partition}' if partition == 'vendor' else None
+
+
+def fix_ddp_qmf_pose(ctx, file, file_path, *, tmp_dir=None):
+    """Forward the decoder's own enabled YPR to QMF, as its PCM path does."""
+    path = Path(file_path)
+    data = path.read_bytes()
+    digest = sha256(data).hexdigest()
+    # The existing Movie profile fixup runs first. Only this exact arm64
+    # decoder has been checked for member layout and calling convention.
+    before = 'fb52af60aee34ef749f6ff5994000b53b5fc83ed3b32e4ef0b1c78fe27357b61'
+    after = '7072b5c226ced3401a99ac6c19002065175bafb18f616803e955887d4f195061'
+    if digest == after:
+        return
+    if digest != before:
+        raise ValueError(f'Unexpected Scout DD+ decoder {digest}, revalidate QMF ABI')
+
+    # See patches/dolby-headtracking/qmf-args.S. The block preserves the
+    # metadata selection and all other arguments. It ends before the call.
+    args = bytes.fromhex(
+        'ff7f00a9 c84ea89b 620241b9 643e40f9 08210591 05319f9a '
+        'e10315aa e31f40a9 66a24339 46000034 66820b91'
+    )
+    updated = data[:0x1c2210] + args + data[0x1c223c:]
+    if sha256(updated).hexdigest() != after:
+        raise ValueError('Scout QMF fixup produced an unexpected decoder')
+    path.write_bytes(updated)
 
 
 # Libraries shipped in both vendor and system_ext: the vendor copy gets
@@ -62,7 +91,8 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/libcodec2_soft_ddpdec.so': blob_fixup()
         .binary_regex_replace(
             bytes.fromhex('0abe059488f6ff9000a947fd08008012f40300aaa0831bf8'),
-            bytes.fromhex('0abe059488f6ff9000a947fd28008052f40300aaa0831bf8')),
+            bytes.fromhex('0abe059488f6ff9000a947fd28008052f40300aaa0831bf8'))
+        .call(fix_ddp_qmf_pose, need_tmp_dir=False),
     'vendor/lib64/libcodec2_soft_ac4dec.so': blob_fixup()
         .binary_regex_replace(
             bytes.fromhex('42920594e8f5fff0004143fd08008012f40300aaa0831bf8'),

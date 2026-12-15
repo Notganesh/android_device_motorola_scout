@@ -44,11 +44,13 @@ persist.bluetooth.a2dp_offload.coex_buf_count=5
 bluetooth.a2dp_offload.speakers_only=true
 
 # AOSP spatializer prediction, tuned 2026-12-02 for AAC with Moto Buds+ low-latency mode
-# (~140 ms spatial write-to-ear). The stereo Dolby forwarder uses raw type-37 pose.
+# (~140 ms spatial write-to-ear). Stereo Dolby prediction is configured separately.
 audio.spatializer.prediction_duration_ms=150
 
 # Wake the stereo Dolby pose worker when a fresh sample arrives.
 sys.audio.dap_pose_event_driven=true
+# Bounded stereo DAP pose prediction (frameworks/av 0013). Moto Buds+ A/B, Dec 13.
+sys.audio.dap_prediction_ms=60
 
 # Brightness slider: the brightness value is the panel backlight level (config_screenBrightnessBacklight),
 # which is already perceptual (3 nits at 7/255, 105 at 90, 1850 at 255). AOSP's HLG slider curve on

@@ -305,7 +305,7 @@ PRODUCT_PACKAGES += \
 
 # Select before product/board configuration is evaluated (for example in the
 # product makefile or build environment); disabled builds retain stock contents.
-SCOUT_SCOUTDROP ?= false
+SCOUT_SCOUTDROP ?= true
 ifeq ($(SCOUT_SCOUTDROP),true)
 PRODUCT_PACKAGES += \
     scoutdropd \
